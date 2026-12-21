@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Neighborhood conditions for the 338 block groups of Guilford County, North Carolina, with the Neighborhood Vitality Index.">
+    <meta name="author" content="Innovative Research Insights, LLC">
+
+    <title>Guilford County Neighborhood Explorer</title>
+
+    <!-- icon and theme stuff -->
+    <link rel="icon" href="img/favicon.png" type="image/png">
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png"><!-- 180×180 -->
+    <meta name="theme-color" content="#0A0A0A"/>
+
+    <link rel="manifest" href="manifest.json">
+
+  </head>
+  <body class="bg-slate-200">
+    <header class="text-white" style="background: #0A0A0A">
+      <div class="max-w-7xl flex justify-between px-4 mx-auto">
+        <h1 class="font-semibold text-xl py-4">
+          <a href="./">
+          <span class="hidden md:inline">Guilford County </span>Neighborhood Explorer</a>
+        </h1>
+        <div class="text-right relative" id="navmenu"></div>
+      </div>
+    </header>
+
+    <main class="mx-auto px-4 my-4 max-w-7xl">
+      <div id="welcome"></div>
+      <!-- data tabs -->
+      <nav class="bg-white mt-4 shadow-md" id="tabs"></nav>
+
+      <!-- main stuff -->
+      <div class="mt-4 grid lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white shadow-md">
+          <div id="LegendTop"></div>
+          <div id="mapContainer" style="height: 600px" class="w-full relative"></div>
+          <div class="px-3" id="misccontrols"></div>
+        </div>
+
+        <div class="flex flex-col gap-y-4">
+          <div class="bg-white shadow-md p-2" id="search"></div>
+
+          <div id="charts"></div>
+
+          <!-- social links -->
+          <div class="text-center mt-5">
+            <button
+              onclick="window.open(`https://twitter.com/intent/tweet?url=${window.location}&text=Guilford County Neighborhood Explorer`)"
+              title="Click to share on Twitter"
+            >
+              <svg class="h-6 w-6 inline">
+                <use xlink:href="#icon-twitter"></use>
+              </svg>
+            </button>
+            <button
+              onclick="window.open(`https://www.facebook.com/sharer.php?u=${window.location}`)"
+              title="Click to share on Facebook"
+            >
+              <svg class="h-6 w-6 inline">
+                <use xlink:href="#icon-facebook"></use>
+              </svg>
+            </button>
+            <button
+              onclick="window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${window.location}`)"
+              title="Click to share on Linedin"
+            >
+              <svg class="h-6 w-6 inline">
+                <use xlink:href="#icon-linkedin"></use>
+              </svg>
+            </button>
+            <p class="text-sm text-stone-600 tracking-widest">SHARE</p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- metadata -->
+      <div id="meta"></div>
+
+      <!-- embed and contact -->
+      <div class="mt-4 grid md:grid-cols-3 gap-2">
+        <div id="contact"></div>
+        <div id="embed"></div>
+      </div>
+
+      <div id="app"></div>
+    </main>
+
+    <footer class="text-center m-4 mt-20 text-sm text-slate-700">
+      <div class="mb-3">
+        <a class="mr-4 text-highlight underline" href="https://github.com/Innovative-Research-Insights/GCNVI/blob/main/docs/GCNVI_Final_Report_2026.pdf" target="_blank" rel="noreferrer">Final Report</a>
+        <a class="mr-4 text-highlight underline" href="https://github.com/Innovative-Research-Insights/GCNVI/blob/main/docs/GCNVI_Methodology_2026.pdf" target="_blank" rel="noreferrer">Methodology</a>
+        <a class="mr-4 text-highlight underline" href="https://github.com/Innovative-Research-Insights/GCNVI/blob/main/docs/IRI_Guilford_County_Neighborhood_Atlas_2026.pdf" target="_blank" rel="noreferrer">Atlas</a>
+        <a class="text-highlight underline" href="downloads/gcnvi-explorer-data.zip" target="_blank">Download Data</a>
+      </div>
+      <div class="mb-2">
+        Sponsored by Jeff Thigpen, Guilford County Register of Deeds, and Shaunne Thomas, Director,
+        Guilford County Small Business Entrepreneurship Department.
+        <br />
+        Produced by Innovative Research Insights, LLC. GCNVI v1.0, pipeline v10.6, data as of August 24, 2026.
+      </div>
+      <div class="mb-2">
+        Index scores are relative to Guilford County and support no comparison with other counties.
+        Demographic composition is never scored.
+      </div>
+      <div class="py-2 text-slate-500">
+        Built on the open-source
+        <a class="underline" href="https://github.com/tobinbradley/quality-of-life-explorer" target="_blank" rel="noreferrer">Quality of Life Explorer</a>
+        (MIT license) created by Mecklenburg County, the City of Charlotte, and UNC Charlotte, with
+        <a class="underline" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer">OpenStreetMap</a>,
+        <a class="underline" href="https://openfreemap.org/" target="_blank" rel="noreferrer">OpenFreeMap</a>,
+        <a class="underline" href="https://maplibre.org/" target="_blank" rel="noreferrer">MapLibre GL</a>,
+        <a class="underline" href="https://svelte.dev/" target="_blank" rel="noreferrer">Svelte</a>, and
+        <a class="underline" href="https://tailwindcss.com/" target="_blank" rel="noreferrer">Tailwind CSS</a>.
+        Address search uses the U.S. Census Bureau geocoder.
+      </div>
+    </footer>
+
+    <div id="help"></div>
+
+    <!-- service worker dialog -->
+  <dialog id="sw-dialog" class=" bg-highlight text-white px-3 py-2 rounded-r-md border-l-2 border-white shadow-lg">
+    <div class="flex place-items-center">
+      <div class="flex-1 pr-8 text-lg">
+        The Neighborhood Explorer has been updated!
+      </div>
+      <div>
+        <button class="px-4 py-2 border-2 border-white rounded bg-white text-highlight hover:bg-highlight hover:text-white transition-colors duration-300" onclick="window.location.reload()">Refresh</button>
+      </div>
+    </div>
+  </dialog>
+
+    <svg
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+      version="1.1"
+      xmlns="http://www.w3.org/2000/svg"
+      xmlns:xlink="http://www.w3.org/1999/xlink"
+      role="img"
+      aria-label="SVG Icons"
+    >
+      <defs>
+        <symbol id="icon-trending_up" viewBox="0 0 24 24">
+          <path
+            d="M15.984 6h6v6l-2.297-2.297-6.281 6.281-3.984-3.984-6 6-1.406-1.406 7.406-7.406 3.984 3.984 4.875-4.875z"
+          ></path>
+        </symbol>
+        <symbol id="icon-trending_down" viewBox="0 0 24 24">
+          <path
+            d="M15.984 18l2.297-2.297-4.875-4.875-3.984 3.984-7.406-7.406 1.406-1.406 6 6 3.984-3.984 6.281 6.281 2.297-2.297v6h-6z"
+          ></path>
+        </symbol>
+        <symbol id="icon-trending_neutral" viewBox="0 0 24 24">
+          <path d="M21.984 12l-3.984 3.984v-3h-15v-1.969h15v-3z"></path>
+          </symbol>
+        <symbol id="icon-linkedin" viewBox="0 0 32 32">
+          <path
+            fill="#0077b5"
+            style="fill: var(--color1, #0077b5)"
+            d="M27.263 27.269h-4.739v-7.425c0-1.771-0.036-4.049-2.469-4.049-2.471 0-2.848 1.927-2.848 3.919v7.556h-4.739v-15.269h4.552v2.081h0.061c0.636-1.2 2.183-2.467 4.493-2.467 4.801 0 5.689 3.16 5.689 7.273zM7.116 9.911c-1.525 0-2.751-1.235-2.751-2.753 0-1.517 1.227-2.751 2.751-2.751 1.52 0 2.752 1.233 2.752 2.751 0 1.519-1.233 2.753-2.752 2.753zM9.492 27.269h-4.752v-15.269h4.752zM29.633 0h-27.272c-1.305 0-2.361 1.032-2.361 2.305v27.389c0 1.275 1.056 2.305 2.361 2.305h27.268c1.304 0 2.371-1.031 2.371-2.305v-27.389c0-1.273-1.067-2.305-2.371-2.305z"
+          ></path>
+        </symbol>
+        <symbol id="icon-facebook" viewBox="0 0 32 32">
+          <path
+            fill="#1877f2"
+            style="fill: var(--color2, #1877f2)"
+            d="M31.997 15.999c0-8.836-7.163-15.999-15.999-15.999s-15.999 7.163-15.999 15.999c0 7.985 5.851 14.604 13.499 15.804v-11.18h-4.062v-4.625h4.062v-3.525c0-4.010 2.389-6.225 6.043-6.225 1.75 0 3.581 0.313 3.581 0.313v3.937h-2.017c-1.987 0-2.607 1.233-2.607 2.498v3.001h4.437l-0.709 4.625h-3.728v11.18c7.649-1.2 13.499-7.819 13.499-15.804z"
+          ></path>
+        </symbol>
+        <symbol id="icon-twitter" viewBox="0 0 32 32">
+          <path
+            fill="#1da1f2"
+            style="fill: var(--color3, #1da1f2)"
+            d="M31.939 6.092c-1.18 0.519-2.44 0.872-3.767 1.033 1.352-0.815 2.392-2.099 2.884-3.631-1.268 0.74-2.673 1.279-4.169 1.579-1.195-1.279-2.897-2.079-4.788-2.079-3.623 0-6.56 2.937-6.56 6.556 0 0.52 0.060 1.020 0.169 1.499-5.453-0.257-10.287-2.876-13.521-6.835-0.569 0.963-0.888 2.081-0.888 3.3 0 2.28 1.16 4.284 2.917 5.461-1.076-0.035-2.088-0.331-2.971-0.821v0.081c0 3.18 2.257 5.832 5.261 6.436-0.551 0.148-1.132 0.228-1.728 0.228-0.419 0-0.82-0.040-1.221-0.115 0.841 2.604 3.26 4.503 6.139 4.556-2.24 1.759-5.079 2.807-8.136 2.807-0.52 0-1.039-0.031-1.56-0.089 2.919 1.859 6.357 2.945 10.076 2.945 12.072 0 18.665-9.995 18.665-18.648 0-0.279 0-0.56-0.020-0.84 1.281-0.919 2.4-2.080 3.28-3.397z"
+          ></path>
+        </symbol>
+        <symbol id="icon-cancel" viewBox="0 0 32 32">
+          <path
+            d="M19.587 16.001l6.096 6.096c0.396 0.396 0.396 1.039 0 1.435l-2.151 2.151c-0.396 0.396-1.038 0.396-1.435 0l-6.097-6.096-6.097 6.096c-0.396 0.396-1.038 0.396-1.434 0l-2.152-2.151c-0.396-0.396-0.396-1.038 0-1.435l6.097-6.096-6.097-6.097c-0.396-0.396-0.396-1.039 0-1.435l2.153-2.151c0.396-0.396 1.038-0.396 1.434 0l6.096 6.097 6.097-6.097c0.396-0.396 1.038-0.396 1.435 0l2.151 2.152c0.396 0.396 0.396 1.038 0 1.435l-6.096 6.096z"
+          ></path>
+        </symbol>
+      </defs>
+    </svg>
+
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>

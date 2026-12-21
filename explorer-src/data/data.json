@@ -1,0 +1,497 @@
+[
+  {
+    "metric": "m1",
+    "category": "Vitality Index",
+    "title": "Neighborhood Vitality Index",
+    "subtitle": "Composite score: the average of ten county-standardized components",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.1425,
+      -0.3802,
+      0.3821,
+      1.1443
+    ],
+    "class_labels": [
+      "Very Low",
+      "Low",
+      "Moderate",
+      "High",
+      "Very High"
+    ],
+    "related": [
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6",
+      "m7",
+      "m8",
+      "m9",
+      "m10",
+      "m11"
+    ]
+  },
+  {
+    "metric": "m2",
+    "category": "Vitality Index",
+    "title": "Component: Vehicle Access",
+    "subtitle": "Vitality-aligned z-score. Households without a vehicle (ACS 2019-2023)",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m3",
+    "category": "Vitality Index",
+    "title": "Component: Homeownership",
+    "subtitle": "Vitality-aligned z-score. Homeownership rate (ACS 2019-2023)",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m4",
+    "category": "Vitality Index",
+    "title": "Component: Home Value",
+    "subtitle": "Vitality-aligned z-score. Median assessed value of residential parcels (Guilford County GIS)",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m5",
+    "category": "Vitality Index",
+    "title": "Component: Eviction",
+    "subtitle": "Vitality-aligned z-score. Eviction judgments per 100 renter households (Eviction Lab)",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m6",
+    "category": "Vitality Index",
+    "title": "Component: Social & Emotional Support",
+    "subtitle": "Vitality-aligned z-score. Adults lacking social and emotional support (CDC PLACES)",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m7",
+    "category": "Vitality Index",
+    "title": "Component: Birth Outcomes",
+    "subtitle": "Vitality-aligned z-score. Low birthweight births, 2022-2023 (Guilford County Health Department)",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m8",
+    "category": "Vitality Index",
+    "title": "Component: Food Access",
+    "subtitle": "Vitality-aligned z-score. Low-income and low-access tract designation (USDA Food Access Research Atlas)",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m9",
+    "category": "Vitality Index",
+    "title": "Component: Personal Safety",
+    "subtitle": "Vitality-aligned z-score. Modeled personal-crime risk index (licensed vendor index)",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m10",
+    "category": "Vitality Index",
+    "title": "Component: Civic Participation",
+    "subtitle": "Vitality-aligned z-score. 2020 Census self-response rate",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m11",
+    "category": "Vitality Index",
+    "title": "Component: Small-Business Lending",
+    "subtitle": "Vitality-aligned z-score. CRA loan originations to firms with revenues under $1 million, 2024",
+    "label": "z-score",
+    "decimals": 2,
+    "polarity": 1,
+    "breaks": [
+      -1.5,
+      -0.5,
+      0.5,
+      1.5
+    ],
+    "class_labels": [
+      "Far below",
+      "Below",
+      "Near average",
+      "Above",
+      "Far above"
+    ],
+    "related": [
+      "m1"
+    ]
+  },
+  {
+    "metric": "m12",
+    "category": "Economy",
+    "title": "Household Income",
+    "subtitle": "Median household income",
+    "polarity": 1,
+    "format": "money",
+    "label": "dollars",
+    "weight": true,
+    "world_val": {
+      "y_2023": 66027
+    }
+  },
+  {
+    "metric": "m13",
+    "category": "Economy",
+    "title": "Poverty",
+    "subtitle": "Residents below the federal poverty level",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m14",
+    "category": "Economy",
+    "title": "Child Poverty",
+    "subtitle": "Children under 18 below the federal poverty level",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m15",
+    "category": "Economy",
+    "title": "Prime-Age Employment",
+    "subtitle": "Residents ages 25 to 54 who are employed",
+    "polarity": 1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m16",
+    "category": "Economy",
+    "title": "Small-Business Lending",
+    "subtitle": "Loans to businesses with revenues under $1 million",
+    "polarity": 1,
+    "label": "loans"
+  },
+  {
+    "metric": "m17",
+    "category": "Education",
+    "title": "Bachelor's Degree",
+    "subtitle": "Adults 25 and older with a bachelor's degree or higher",
+    "polarity": 1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m18",
+    "category": "Housing",
+    "title": "Homeownership",
+    "subtitle": "Occupied housing units that are owner-occupied",
+    "polarity": 1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m19",
+    "category": "Housing",
+    "title": "Home Value",
+    "subtitle": "Median assessed value of residential parcels",
+    "polarity": 1,
+    "format": "money",
+    "label": "dollars",
+    "weight": true
+  },
+  {
+    "metric": "m20",
+    "category": "Housing",
+    "title": "Eviction",
+    "subtitle": "Eviction judgments per 100 renter households",
+    "polarity": -1,
+    "label": "per 100 renter households",
+    "decimals": 1,
+    "weight": true
+  },
+  {
+    "metric": "m21",
+    "category": "Housing",
+    "title": "Renter Cost Burden",
+    "subtitle": "Renter households paying 30 percent or more of income for rent",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m22",
+    "category": "Housing",
+    "title": "Housing Vacancy",
+    "subtitle": "Housing units that are vacant",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m23",
+    "category": "Health",
+    "title": "Social & Emotional Support",
+    "subtitle": "Adults who lack social and emotional support",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m24",
+    "category": "Health",
+    "title": "Low Birthweight",
+    "subtitle": "Births under 2,500 grams, 2022-2023 pooled",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m25",
+    "category": "Health",
+    "title": "Life Expectancy",
+    "subtitle": "Life expectancy at birth, 2016-2020",
+    "polarity": 1,
+    "label": "years",
+    "decimals": 1,
+    "weight": true
+  },
+  {
+    "metric": "m26",
+    "category": "Health",
+    "title": "Fair or Poor Health",
+    "subtitle": "Adults reporting fair or poor health",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m27",
+    "category": "Health",
+    "title": "Uninsured Adults",
+    "subtitle": "Adults ages 18 to 64 without health insurance",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m28",
+    "category": "Engagement",
+    "title": "Census Self-Response",
+    "subtitle": "Households that self-responded to the 2020 Census",
+    "polarity": 1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m29",
+    "category": "Engagement",
+    "title": "Voter Turnout",
+    "subtitle": "Registered voters who voted in the November 2024 general election",
+    "polarity": 1,
+    "format": "percent"
+  },
+  {
+    "metric": "m30",
+    "category": "Access",
+    "title": "Households Without a Vehicle",
+    "subtitle": "Occupied housing units with no vehicle available",
+    "polarity": -1,
+    "format": "percent",
+    "weight": true
+  },
+  {
+    "metric": "m31",
+    "category": "Access",
+    "title": "Food Desert Designation",
+    "subtitle": "Residents in low-income, low-access tracts (half mile urban, 10 miles rural)",
+    "polarity": -1,
+    "format": "percent",
+    "breaks": [
+      50
+    ],
+    "class_labels": [
+      "Not designated",
+      "Designated"
+    ],
+    "weight": true
+  },
+  {
+    "metric": "m32",
+    "category": "Access",
+    "title": "Walkability",
+    "subtitle": "EPA National Walkability Index (1 to 20)",
+    "polarity": 1,
+    "label": "index",
+    "decimals": 1,
+    "weight": true
+  },
+  {
+    "metric": "m33",
+    "category": "Access",
+    "title": "Broadband Subscription",
+    "subtitle": "Households with a broadband internet subscription",
+    "polarity": 1,
+    "format": "percent",
+    "weight": true
+  }
+]
