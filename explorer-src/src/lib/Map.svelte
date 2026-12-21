@@ -27,6 +27,8 @@
   // let map take flyto arg from parent
   // useful for "story telling" iframe
   window.addEventListener("message", (event) => {
+    // ignore messages that arrive before the map exists, or that carry no data
+    if (!map || !event.data) return
     if (event.data.pitch || event.data.center || event.data.bearing || event.data.zoom) {
       map.flyTo(event.data)
     } else {
