@@ -1,0 +1,1 @@
+import{a3 as e}from"./Map-6f40de23.js";let a=new URLSearchParams(document.location.search),t=null;try{t=window.atob(a.get("flyto")),t=JSON.parse(t)}catch{t=null}new e({target:document.getElementById("mapContainer"),props:{flyto:t,interactive:!1}});
