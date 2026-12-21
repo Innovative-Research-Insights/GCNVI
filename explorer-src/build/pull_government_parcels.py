@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Pull parcels owned by Guilford County, the City of Greensboro and the City of High Point.
+"""Pull parcels owned by Guilford County, the City of Greensboro, the City of High Point,
+the Board of Education, and the Greensboro and High Point housing authorities.
 
 Source: Guilford County GIS, GC_Cadastral_Current/GC_Parcels FeatureServer (current tax roll).
 
@@ -8,10 +9,12 @@ Writes:
   data/source/government_parcels_by_bg.csv      parcel counts and acres per block group
 
 Ownership rule. The owner field is split into co-owner names (on ";", "&" and " AND ").
-A parcel belongs to a government when one co-owner name is that government's own name,
-allowing for the spellings found in the tax roll. A parcel held jointly by two of the three
-governments belongs to both. Separate public bodies are NOT included: boards of education,
-housing authorities, redevelopment commissions, ABC boards and community colleges.
+A parcel belongs to an owner when one co-owner name is that body's own name, allowing for
+the spellings found in the tax roll ("H P" for High Point, "BD OF ED"). A parcel held
+jointly by two of the six owners belongs to both. The Board of Education layer includes
+parcels still titled to the former Greensboro and High Point city school boards, which
+merged into Guilford County Schools in 1993. Other public bodies are NOT included:
+redevelopment commissions, ABC boards, community colleges and other towns.
 
 Requires shapely.  Usage:  python build/pull_government_parcels.py --geojson ../data/gcnvi_blockgroups.geojson
 """
@@ -30,7 +33,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://gcgis.guilfordcountync.gov/arcgis/rest/services/GC_Cadastral_Current/GC_Parcels/FeatureServer/0/query"
 WHERE = ("PROPERTY_OWNER LIKE '%GUILFORD CO%' OR PROPERTY_OWNER LIKE '%COUNTY OF GUILFORD%' "
          "OR PROPERTY_OWNER LIKE '%CITY OF GREENSBORO%' OR PROPERTY_OWNER LIKE 'GREENSBORO CITY%' "
-         "OR PROPERTY_OWNER LIKE '%CITY OF HIGH POINT%' OR PROPERTY_OWNER LIKE 'HIGH POINT CITY%'")
+         "OR PROPERTY_OWNER LIKE '%CITY OF HIGH POINT%' OR PROPERTY_OWNER LIKE 'HIGH POINT CITY%' "
+         "OR PROPERTY_OWNER LIKE '%BOARD OF ED%' OR PROPERTY_OWNER LIKE '%BD OF ED%' OR PROPERTY_OWNER LIKE '%BOARD EDUC%' "
+         "OR PROPERTY_OWNER LIKE '%HOUSING AUTH%'")
 FIELDS = "OBJECTID,PROPERTY_OWNER,REID,PIN,LOCATION_ADDR,CALCULATED_ACRES,LAND_CLASS,ZONING,TOTAL_PROP_VALUE"
 
 SUFFIX = r"( NORTH CAROLINA| NC)?"
@@ -39,7 +44,13 @@ RULES = {
     "greensboro": re.compile(r"^((THE )?CITY OF GREENSBORO" + SUFFIX +
                              r"( PROPERTY MANAGEMENT( ADMIN)?| REAL ESTATE (DEPT|DIVISION))?|GREENSBORO CITY)$"),
     "highpoint": re.compile(r"^((THE )?CITY OF HIGH POINT" + SUFFIX + r"|HIGH POINT CITY)$"),
+    "education": re.compile(r"^(THE )?(GUILFORD COUNTY|GREENSBORO CITY|CITY OF H P|CITY OF HIGH POINT|HIGH POINT CITY) "
+                            r"(BOARD|BD)( OF)? (EDUCATION|ED)$"),
+    "gha": re.compile(r"^(THE )?(HOUSING AUTHORITY( OF)?( THE)? CITY OF GREENSBORO|GREENSBORO HOUSING AUTHORITY)$"),
+    "hpha": re.compile(r"^(THE )?(HOUSING AUTHORITY( OF)?( THE)?( CITY OF)? (HIGH POINT|H P)|HIGH POINT HOUSING AUTHORITY)$"),
 }
+# short property name for each owner in the map file
+PROPS = {"county": "c", "greensboro": "g", "highpoint": "h", "education": "e", "gha": "ga", "hpha": "ha"}
 
 
 def classify(owner):
@@ -85,7 +96,7 @@ def main():
     polys = [shape(f["geometry"]).buffer(0) for f in bg["features"]]
     tree = STRtree(polys)
 
-    out, rows, skipped = [], {g: dict(county=0, greensboro=0, highpoint=0, any=0, acres=0.0) for g in ids}, {}
+    out, rows, skipped = [], {g: dict({k: 0 for k in PROPS}, any=0, acres=0.0) for g in ids}, {}
     for f in fetch_all(a.cache):
         p = f["properties"]
         owners = classify(p["PROPERTY_OWNER"])
@@ -105,20 +116,21 @@ def main():
         out.append({"type": "Feature", "geometry": {"type": f["geometry"]["type"], "coordinates": round_coords(f["geometry"]["coordinates"])},
                     "properties": {"o": p["PROPERTY_OWNER"], "a": (p.get("LOCATION_ADDR") or "").strip(), "ac": round(acres, 2),
                                    "lc": p.get("LAND_CLASS") or "", "r": p.get("REID") or "", "bg": gid,
-                                   "c": int("county" in owners), "g": int("greensboro" in owners), "h": int("highpoint" in owners)}})
+                                   **{prop: int(key in owners) for key, prop in PROPS.items()}}})
 
     os.makedirs(os.path.join(ROOT, "public", "data", "parcels"), exist_ok=True)
     with open(os.path.join(ROOT, "public", "data", "parcels", "government.geojson"), "w") as fh:
         json.dump({"type": "FeatureCollection", "features": out}, fh, separators=(",", ":"))
     with open(os.path.join(ROOT, "data", "source", "government_parcels_by_bg.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["id", "county", "greensboro", "highpoint", "any", "acres"])
+        w.writerow(["id", *PROPS, "any", "acres"])
         for g in sorted(ids):
             r = rows[g]
-            w.writerow([g, r["county"], r["greensboro"], r["highpoint"], r["any"], round(r["acres"], 2)])
-    tot = {k: sum(1 for x in out if x["properties"][k]) for k in "cgh"}
-    print(f"kept {len(out)} parcels: county {tot['c']}, greensboro {tot['g']}, high point {tot['h']}; "
-          f"joint {sum(1 for x in out if x['properties']['c'] + x['properties']['g'] + x['properties']['h'] > 1)}")
+            w.writerow([g, *[r[k] for k in PROPS], r["any"], round(r["acres"], 2)])
+    tot = {k: (sum(1 for x in out if x["properties"][p]), round(sum(x["properties"]["ac"] for x in out if x["properties"][p])))
+           for k, p in PROPS.items()}
+    print(f"kept {len(out)} parcels, {round(sum(x['properties']['ac'] for x in out))} acres; parcels and acres by owner: {tot}; "
+          f"joint {sum(1 for x in out if sum(x['properties'][p] for p in PROPS.values()) > 1)}")
     print("not counted (separate bodies or private):")
     for k, v in sorted(skipped.items(), key=lambda kv: -kv[1]):
         print(f"  {v:5d}  {k}")

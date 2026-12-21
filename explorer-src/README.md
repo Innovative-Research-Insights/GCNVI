@@ -15,8 +15,8 @@ MIT license; see `LICENSE`. Stack: Svelte 4, Vite 4, MapLibre GL, ApexCharts, Ta
 ## Contents
 
 - 338 block groups (2020 Census), keyed on the 12-digit GEOID.
-- 92 measures in ten tabs: the GCNVI composite, its ten components, five government-parcel measures, and 76 indicators.
-- A Government Parcels tab that draws 2,461 parcels owned by Guilford County, the City of Greensboro, and the City of High Point as three map layers.
+- 95 measures in ten tabs: the GCNVI composite, its ten components, eight government-parcel measures, and 76 indicators.
+- A Government Parcels tab that draws 3,026 parcels as six map layers: Guilford County, the City of Greensboro, the City of High Point, the Board of Education, and the Greensboro and High Point housing authorities.
 - 21 American Community Survey measures carry four periods (2016-2020 through 2019-2023).
 - Selection groups: pilot areas, 10 municipalities, 28 ZIP codes, vitality categories, 126 census tracts.
 - All Explorer features: tabbed measure menu, choropleth with legend, click and group selection,

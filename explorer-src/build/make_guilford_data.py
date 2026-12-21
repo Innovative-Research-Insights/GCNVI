@@ -529,30 +529,41 @@ def main():
     gov_path = os.path.join(ROOT, "data", "source", "government_parcels_by_bg.csv")
     if os.path.exists(gov_path):
         gov = pd.read_csv(gov_path, dtype={"id": str}).set_index("id")
-        everyone = ["county", "greensboro", "highpoint"]
+        everyone = ["county", "greensboro", "highpoint", "education", "gha", "hpha"]
+        # (column, title, subtitle, layers switched on, unit, position in the tab)
+        # Listed in metric-id order, which stays fixed; the last field sets the order on screen.
         entries = [
-            ("any", "All Government Parcels", "Parcels owned by Guilford County, the City of Greensboro, or the City of High Point", everyone, "parcels"),
-            ("county", "Guilford County", "Parcels owned by Guilford County", ["county"], "parcels"),
-            ("greensboro", "City of Greensboro", "Parcels owned by the City of Greensboro", ["greensboro"], "parcels"),
-            ("highpoint", "City of High Point", "Parcels owned by the City of High Point", ["highpoint"], "parcels"),
-            ("acres", "Government-Owned Acres", "Acres in parcels owned by the three governments", everyone, "acres"),
+            ("any", "All Government Parcels", "Parcels owned by the six public bodies on this tab", everyone, "parcels", 0),
+            ("county", "Guilford County", "Parcels owned by Guilford County", ["county"], "parcels", 1),
+            ("greensboro", "City of Greensboro", "Parcels owned by the City of Greensboro", ["greensboro"], "parcels", 2),
+            ("highpoint", "City of High Point", "Parcels owned by the City of High Point", ["highpoint"], "parcels", 3),
+            ("acres", "Government-Owned Acres", "Acres in parcels owned by the six public bodies on this tab", everyone, "acres", 7),
+            ("education", "Board of Education", "Parcels owned by the Guilford County Board of Education", ["education"], "parcels", 4),
+            ("gha", "Greensboro Housing Authority", "Parcels owned by the Housing Authority of the City of Greensboro", ["gha"], "parcels", 5),
+            ("hpha", "High Point Housing Authority", "Parcels owned by the Housing Authority of the City of High Point", ["hpha"], "parcels", 6),
         ]
         about = ("Source: Guilford County GIS, parcel layer of the current tax roll (retrieved December 21, 2026). "
-                 "Ownership follows the owner name on the tax record, including the spellings found there. A parcel "
-                 "held jointly by two of the governments is counted for each and once in the combined total. "
-                 "Separate public bodies are not included: the Board of Education, housing authorities, redevelopment "
-                 "commissions, ABC boards, and community colleges. Parcels are assigned to the block group that "
-                 "contains them. Values for selections and for the county are totals. Rights-of-way and other land "
-                 "without a parcel record are not shown. Confirm ownership with the Register of Deeds before any transaction.")
-        for i, (col, title, subtitle, owners, label) in enumerate(entries):
+                 "Ownership follows the owner name on the tax record, including the spellings and abbreviations found there. "
+                 "The six public bodies are Guilford County, the City of Greensboro, the City of High Point, the Guilford County "
+                 "Board of Education, and the housing authorities of Greensboro and High Point. A parcel held jointly by two "
+                 "of them is counted for each and once in the combined total. The Board of Education layer includes four "
+                 "parcels still titled to the former Greensboro and High Point city school boards. Other public bodies are "
+                 "not included: redevelopment commissions, ABC boards, community colleges, and other towns. Parcels are "
+                 "assigned to the block group that contains them. Values for selections and for the county are totals. "
+                 "Rights-of-way and other land without a parcel record are not shown. Confirm ownership with the Register "
+                 "of Deeds before any transaction.")
+        placed = []
+        for col, title, subtitle, owners, label, pos in entries:
             n += 1
             write_metric(n, gov[col], 2026)
-            config.insert(11 + i, dict(metric=f"m{n}", category="Government Parcels", title=title, subtitle=subtitle,
-                                       label=label, sum=True, overlay=owners))
+            placed.append((pos, dict(metric=f"m{n}", category="Government Parcels", title=title, subtitle=subtitle,
+                                     label=label, sum=True, overlay=owners)))
             write_meta(n, title, subtitle + ".",
-                       "Publicly owned land is a direct lever for community development. Governments can use it for parks, "
-                       "facilities, affordable housing, and infill without first acquiring a site.",
+                       "Publicly owned land is a direct lever for community development. Public bodies can use it for parks, "
+                       "schools, facilities, affordable housing, and infill without first acquiring a site.",
                        about, "[Guilford County GIS](https://www.guilfordcountync.gov/)")
+        for i, (pos, entry) in enumerate(sorted(placed, key=lambda t: t[0])):
+            config.insert(11 + i, entry)
 
     with open(os.path.join(ROOT, "data", "data.json"), "w") as fh:
         json.dump(config, fh, indent=2)

@@ -195,13 +195,10 @@ window.addEventListener('pushstate', (event) => {
 
 // Guilford: parcel layers shown on the Government Parcels tab. Each measure
 // turns on its own owners; the legend lets the viewer switch layers on and off.
-export let parcelLayers = writable({ county: true, greensboro: true, highpoint: true })
+const parcelKeys = ["county", "greensboro", "highpoint", "education", "gha", "hpha"]
+export let parcelLayers = writable(Object.fromEntries(parcelKeys.map(k => [k, true])))
 selectedConfig.subscribe(config => {
   if (config && config.overlay) {
-    parcelLayers.set({
-      county: config.overlay.includes("county"),
-      greensboro: config.overlay.includes("greensboro"),
-      highpoint: config.overlay.includes("highpoint"),
-    })
+    parcelLayers.set(Object.fromEntries(parcelKeys.map(k => [k, config.overlay.includes(k)])))
   }
 })
