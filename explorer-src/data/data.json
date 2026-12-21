@@ -284,6 +284,104 @@
     ]
   },
   {
+    "metric": "m88",
+    "category": "Government Parcels",
+    "title": "All Government Parcels",
+    "subtitle": "Parcels owned by the six public bodies on this tab",
+    "label": "parcels",
+    "sum": true,
+    "overlay": [
+      "county",
+      "greensboro",
+      "highpoint",
+      "education",
+      "gha",
+      "hpha"
+    ]
+  },
+  {
+    "metric": "m89",
+    "category": "Government Parcels",
+    "title": "Guilford County",
+    "subtitle": "Parcels owned by Guilford County",
+    "label": "parcels",
+    "sum": true,
+    "overlay": [
+      "county"
+    ]
+  },
+  {
+    "metric": "m90",
+    "category": "Government Parcels",
+    "title": "City of Greensboro",
+    "subtitle": "Parcels owned by the City of Greensboro",
+    "label": "parcels",
+    "sum": true,
+    "overlay": [
+      "greensboro"
+    ]
+  },
+  {
+    "metric": "m91",
+    "category": "Government Parcels",
+    "title": "City of High Point",
+    "subtitle": "Parcels owned by the City of High Point",
+    "label": "parcels",
+    "sum": true,
+    "overlay": [
+      "highpoint"
+    ]
+  },
+  {
+    "metric": "m93",
+    "category": "Government Parcels",
+    "title": "Board of Education",
+    "subtitle": "Parcels owned by the Guilford County Board of Education",
+    "label": "parcels",
+    "sum": true,
+    "overlay": [
+      "education"
+    ]
+  },
+  {
+    "metric": "m94",
+    "category": "Government Parcels",
+    "title": "Greensboro Housing Authority",
+    "subtitle": "Parcels owned by the Housing Authority of the City of Greensboro",
+    "label": "parcels",
+    "sum": true,
+    "overlay": [
+      "gha"
+    ]
+  },
+  {
+    "metric": "m95",
+    "category": "Government Parcels",
+    "title": "High Point Housing Authority",
+    "subtitle": "Parcels owned by the Housing Authority of the City of High Point",
+    "label": "parcels",
+    "sum": true,
+    "overlay": [
+      "hpha"
+    ]
+  },
+  {
+    "metric": "m92",
+    "category": "Government Parcels",
+    "title": "Government-Owned Acres",
+    "subtitle": "Acres in parcels owned by the six public bodies on this tab",
+    "label": "acres",
+    "sum": true,
+    "overlay": [
+      "county",
+      "greensboro",
+      "highpoint",
+      "education",
+      "gha",
+      "hpha"
+    ]
+  },
+  {
     "metric": "m12",
     "category": "Economy",
     "title": "Household Income",

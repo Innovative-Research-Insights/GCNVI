@@ -192,3 +192,13 @@ window.addEventListener('pushstate', (event) => {
   if (hashArgs[0]) selectedMetric.set(hashArgs[0])
   if (hashArgs[1]) selectedNeighborhoods.set(hashArgs[1])
 })
+
+// Guilford: parcel layers shown on the Government Parcels tab. Each measure
+// turns on its own owners; the legend lets the viewer switch layers on and off.
+const parcelKeys = ["county", "greensboro", "highpoint", "education", "gha", "hpha"]
+export let parcelLayers = writable(Object.fromEntries(parcelKeys.map(k => [k, true])))
+selectedConfig.subscribe(config => {
+  if (config && config.overlay) {
+    parcelLayers.set(Object.fromEntries(parcelKeys.map(k => [k, config.overlay.includes(k)])))
+  }
+})
