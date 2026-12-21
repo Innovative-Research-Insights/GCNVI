@@ -89,17 +89,10 @@
         },
       ],
       xaxis: {
-        type: "datetime",
+        // Guilford: one tick per data year
+        type: "category",
         tooltip: {
           enabled: false,
-        },
-        labels: {
-          datetimeFormatter: {
-            year: "yyyy",
-            month: "MMM yyyy",
-            day: "dd MMM",
-            hour: "HH:mm",
-          },
         },
       },
       stroke: {
@@ -110,11 +103,6 @@
         labels: {
           formatter: (value) =>
             formatNumber(value, $selectedConfig.format || null, $selectedConfig.decimals || null),
-        },
-      },
-      tooltip: {
-        x: {
-          format: "yyyy",
         },
       },
     }
@@ -135,10 +123,7 @@
       })
     }
 
-    if ($selectedConfig.format && $selectedConfig.format === "percent") {
-      options.yaxis.min = 0
-      options.yaxis.max = 100
-    }
+    // Guilford: let the axis fit the data, so small changes in a rate stay visible
 
     if (!tchart) {
       tchart = new ApexCharts(document.querySelector("#tchart"), options)

@@ -23,9 +23,10 @@
     <h2 class="font-bold text-xl mb-2">How to use the Explorer</h2>
     <ol class="list-decimal pl-5 text-sm leading-relaxed text-gray-800">
       <li><b>Choose a measure.</b> The tabs group measures by topic. The Vitality Index tab holds the composite score and its ten components.</li>
-      <li><b>Read the map.</b> Each shape is a 2020 Census block group. Green always marks the direction of greater vitality. Gray marks block groups that are not scored or are suppressed.</li>
-      <li><b>Select places.</b> Click block groups on the map, search for an address or tract, or use the Select menus. The legend then shows the selected value beside the county value.</li>
+      <li><b>Read the map.</b> Each shape is a 2020 Census block group. Green always marks the direction of greater vitality. Gray marks block groups that are not scored or have no data.</li>
+      <li><b>Select places.</b> Click block groups on the map, search for an address, ZIP code, town or tract, or use the Select menus. The legend then shows the selected value beside the county value.</li>
       <li><b>Compare.</b> The table lists each selected block group. The chart shows where the selection falls in the county distribution.</li>
+      <li><b>See change.</b> Census survey measures cover 2020 to 2023. A slider under the map steps through the years, and a trend chart compares the selection with the county.</li>
       <li><b>Share &amp; print.</b> The page address records the measure and the selection. Print builds a summary report. Download exports the data for the measure on screen.</li>
     </ol>
     <p class="text-sm text-gray-800 mt-3">

@@ -20,6 +20,10 @@ export function formatNumber(n, format = null, decimals = 0) {
       maximumFractionDigits: 1
     }).format(n / 100)
   }
+  if (format === "plain") {
+    // Guilford: whole numbers without a thousands separator, such as years
+    return String(Math.round(n))
+  }
   if (format === "short") {
     return Intl.NumberFormat('en-US', { notation: "compact",  maximumFractionDigits: 1}).format(n)
   }
@@ -68,12 +72,17 @@ export function calcAggregate(data, config, county = false, selected = null) {
     else if (config.sum) {
       // handle sum
 
+      // Guilford: a total of zero is a real value when at least one area has data
       let total = 0
+      let counted = 0
       for (const key in data.m) {
         const yearval = data.m[key][yearIdx]
-        if (isNumeric(yearval) && ((selected && selected.indexOf(key) !== -1) || !selected)) total += yearval
+        if (isNumeric(yearval) && ((selected && selected.indexOf(key) !== -1) || !selected)) {
+          total += yearval
+          counted++
+        }
       }
-      agg.push(total === 0 ? null : total)
+      agg.push(counted === 0 ? null : total)
     } else {
 
       if (data.m && data.d) {
@@ -142,6 +151,6 @@ export function classLabel(val, config, breaks) {
 // Guilford: legend break label that respects the metric's format and decimals
 export function legendNumber(n, config) {
   if (config && config.decimals) return formatNumber(n, null, config.decimals)
-  if (config && config.format === "percent") return formatNumber(n, "percent")
+  if (config && (config.format === "percent" || config.format === "plain")) return formatNumber(n, config.format)
   return formatNumber(n, "short")
 }

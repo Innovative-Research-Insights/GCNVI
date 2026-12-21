@@ -109,7 +109,7 @@
     {/if}
     <div class="flex items-center gap-1 px-1 pb-1 text-stone-600" style="font-size: 10px;">
       <span class="inline-block w-3 h-3 border border-stone-300" style="background: rgb(204,204,204)"></span>
-      Not scored or suppressed
+      Not scored or no data
       {#if $selectedConfig.polarity}
       <span class="ml-auto">Green = greater vitality</span>
       {/if}

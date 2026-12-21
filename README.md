@@ -10,9 +10,9 @@ The repository's GitHub Pages site serves an interactive map of the index: the c
 
 Once Pages is enabled (Settings > Pages > deploy from branch, root), the map is at: `(https://innovative-research-insights.github.io/GCNVI/)`
 
-## Neighborhood Explorer (proof of concept)
+## Neighborhood Explorer
 
-`explorer/` holds a rebuild of the Charlotte/Mecklenburg Quality of Life Explorer for Guilford County, with the GCNVI as a map layer and 22 supporting indicators. Once this branch is merged, GitHub Pages serves it at `https://innovative-research-insights.github.io/GCNVI/explorer/`. The source and build notes are in [`explorer-src/`](explorer-src/README.md). The original map at the repository root is unchanged.
+A second, fuller site is at `https://innovative-research-insights.github.io/GCNVI/explorer/`. It rebuilds the Charlotte/Mecklenburg Quality of Life Explorer for Guilford County, with the GCNVI as a map layer and 76 supporting indicators, four years of American Community Survey data, and search by address, ZIP code, town, or census tract. The built site is in `explorer/`. The source and build notes are in [`explorer-src/`](explorer-src/README.md).
 
 ## Documents
 

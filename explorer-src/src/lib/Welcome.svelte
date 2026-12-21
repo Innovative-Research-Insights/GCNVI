@@ -24,7 +24,7 @@
     Green always marks the direction of greater vitality. Index scores are relative to Guilford County. Demographic composition is never scored.
   </p>
   <p>
-    Need help getting started? Read the <button class="underline" on:click={() => $help = true}>short guide</button>. This is a proof of concept built on the open-source Mecklenburg Quality of Life Explorer.
+    Need help getting started? Read the <button class="underline" on:click={() => $help = true}>short guide</button>. Built on the open-source Mecklenburg Quality of Life Explorer.
   </p>
 </div>
 {/if}

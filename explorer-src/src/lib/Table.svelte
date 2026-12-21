@@ -4,21 +4,32 @@
 
 
   function trend(val1, val2, percent = null) {
-    if (!isNumeric(val1) || !isNumeric(val2) || val2 === 0) return '--'
+    if (!isNumeric(val1) || !isNumeric(val2)) return '--'
 
+    // Guilford: a rate changes in percentage points; other measures change
+    // in percent of the first year's value
     let trend = val2 - val1
-    if (percent) trend = (trend / val2) * 100
+    let label
+    if (percent && $selectedConfig.format === "percent") {
+      label = `${formatNumber(trend, null, 1)} pts`
+    } else if (percent) {
+      if (val1 === 0) return '--'
+      trend = (trend / Math.abs(val1)) * 100
+      label = formatNumber(trend, "percent")
+    } else {
+      label = formatNumber(trend)
+    }
 
-    if (Math.round(trend) > 0) {
+    if (Math.round(trend * 10) > 0) {
       return `
       <svg class="inline h-6 w-6"><use xlink:href="#icon-trending_up"></use></svg>
-      ${formatNumber(trend, percent)}
+      ${label}
       `
     }
-    if (Math.round(trend) < 0) {
+    if (Math.round(trend * 10) < 0) {
       return `
       <svg class="inline h-6 w-6"><use xlink:href="#icon-trending_down"></use></svg>
-      ${formatNumber(trend, percent)}
+      ${label}
       `
     }
     return '<svg class="inline h-6 w-6"><use xlink:href="#icon-trending_neutral"></use></svg>'

@@ -4,19 +4,20 @@ import { printOptions } from '../store/print'
 import { formatNumber, calcAggregate } from './utils'
 
 // Guilford: headline tiles for the report cover (metric id, heading, caption)
+// Tiles name a measure by title, so they survive renumbering of the metric list.
 const tiles = [
-  ["m1", "Vitality Index", "composite score (county = 0)"],
-  ["m12", "Economy", "household income"],
-  ["m17", "Education", "bachelor's degree or higher"],
-  ["m18", "Housing", "homeownership"],
-  ["m25", "Health", "life expectancy, years"],
-  ["m29", "Engagement", "voter turnout, 2024"],
+  ["Neighborhood Vitality Index", "Vitality Index", "composite score (county = 0)"],
+  ["Household Income", "Economy", "household income"],
+  ["Bachelor's Degree", "Education", "bachelor's degree or higher"],
+  ["Homeownership", "Housing", "homeownership"],
+  ["Life Expectancy", "Health", "life expectancy, years"],
+  ["Voter Turnout", "Engagement", "voter turnout, 2024"],
 ]
 
-async function fetchData(metric, selected) {
-  const response = await fetch(`./data/metric/${metric}.json`)
+async function fetchData(title, selected) {
+  const config = $dataConfig.filter(el => el.title === title)[0]
+  const response = await fetch(`./data/metric/${config.metric}.json`)
   const data = await response.json()
-  const config = $dataConfig.filter(el => el.metric === metric)[0]
   const county = !selected || selected.length === 0
   return formatNumber(
     calcAggregate(data, config, county, county ? null : selected)[data.years.length - 1],

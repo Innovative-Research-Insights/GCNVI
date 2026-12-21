@@ -185,7 +185,7 @@
     {#if message}
       {message}
     {:else}
-      Enter a street address, a census tract (112.01), a block group (112.01-2), or a pilot area.
+      Enter a street address, ZIP code, town, census tract (112.01), or block group (112.01-2).
     {/if}
   </p>
 </div>
