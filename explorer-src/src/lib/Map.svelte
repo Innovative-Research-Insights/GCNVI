@@ -11,8 +11,10 @@
     mapZoom,
     mapFullExtent,
     minBreak,
+    dataConfig,
+    parcelLayers,
   } from "../store/store"
-  import { isNumeric, formatNumber, sendDownload, areaLabel, classLabel } from "./utils"
+  import { isNumeric, formatNumber, sendDownload, areaLabel, classLabel, parcelOwners } from "./utils"
   import "maplibre-gl/dist/maplibre-gl.css"
  
 
@@ -62,6 +64,87 @@
   // shade in things
   $: if (mapReady && $breaks && $selectedData && $yearIdx >= 0) {
     renderPolys()
+  }
+
+  // Guilford: government parcel overlay
+  let parcelsLoaded = false
+  let parcelsLoading = false
+  $: if (mapReady && $selectedConfig && $parcelLayers) {
+    updateParcels()
+  }
+
+  function parcelLayerIds(key) {
+    return [`gov-${key}-fill`, `gov-${key}-line`, `gov-${key}-pt`]
+  }
+
+  async function loadParcels() {
+    if (parcelsLoaded || parcelsLoading) return
+    parcelsLoading = true
+    try {
+      const response = await fetch("./data/parcels/government.geojson")
+      const json = await response.json()
+      // a point for each parcel, so small parcels stay visible when zoomed out
+      const points = {
+        type: "FeatureCollection",
+        features: json.features.map((f) => {
+          let minx = 180, miny = 90, maxx = -180, maxy = -90
+          const walk = (c) => {
+            if (typeof c[0] === "number") {
+              if (c[0] < minx) minx = c[0]
+              if (c[0] > maxx) maxx = c[0]
+              if (c[1] < miny) miny = c[1]
+              if (c[1] > maxy) maxy = c[1]
+            } else c.forEach(walk)
+          }
+          walk(f.geometry.coordinates)
+          return { type: "Feature", properties: f.properties, geometry: { type: "Point", coordinates: [(minx + maxx) / 2, (miny + maxy) / 2] } }
+        }),
+      }
+      map.addSource("govparcels", { type: "geojson", data: json, attribution: "Parcels: Guilford County GIS" })
+      map.addSource("govparcel-points", { type: "geojson", data: points })
+      Object.keys(parcelOwners).forEach((key) => {
+        const owner = parcelOwners[key]
+        const filter = ["==", ["get", owner.prop], 1]
+        const hidden = { visibility: "none" }
+        map.addLayer({ id: `gov-${key}-fill`, type: "fill", source: "govparcels", filter: filter, layout: hidden,
+          paint: { "fill-color": owner.color, "fill-opacity": 0.8 } }, "neighborhoods-default-outline")
+        map.addLayer({ id: `gov-${key}-line`, type: "line", source: "govparcels", filter: filter, layout: hidden,
+          paint: { "line-color": owner.color, "line-width": 1.2 } }, "neighborhoods-default-outline")
+        map.addLayer({ id: `gov-${key}-pt`, type: "circle", source: "govparcel-points", filter: filter, layout: hidden, maxzoom: 12.5,
+          paint: { "circle-color": owner.color, "circle-radius": ["interpolate", ["linear"], ["zoom"], 9, 2, 12.5, 3.5],
+            "circle-stroke-color": "#ffffff", "circle-stroke-width": 0.5 } }, "neighborhoods-default-outline")
+      })
+      parcelsLoaded = true
+    } catch (error) {
+      console.error("The government parcel layer could not be loaded.", error)
+    }
+    parcelsLoading = false
+    updateParcels()
+  }
+
+  function updateParcels() {
+    const on = !!$selectedConfig.overlay
+    if (on && !parcelsLoaded) {
+      loadParcels()
+      return
+    }
+    if (!parcelsLoaded) return
+    Object.keys(parcelOwners).forEach((key) => {
+      const show = on && $parcelLayers[key] ? "visible" : "none"
+      parcelLayerIds(key).forEach((id) => map.setLayoutProperty(id, "visibility", show))
+    })
+  }
+
+  // the parcel under the pointer, if a parcel layer is showing there
+  function parcelAt(point) {
+    if (!parcelsLoaded || !$selectedConfig.overlay) return null
+    const layers = []
+    Object.keys(parcelOwners).forEach((key) => {
+      if ($parcelLayers[key]) layers.push(`gov-${key}-fill`, `gov-${key}-pt`)
+    })
+    if (layers.length === 0) return null
+    const hits = map.queryRenderedFeatures([[point.x - 2, point.y - 2], [point.x + 2, point.y + 2]], { layers: layers })
+    return hits.length > 0 ? hits[0].properties : null
   }
 
   // show highlighted neighborhoods
@@ -194,6 +277,19 @@
       map.getCanvas().style.cursor = "pointer"
       const id = e.features[0].properties.id
 
+      // Guilford: on the Government Parcels tab, a parcel takes the popup
+      const parcel = parcelAt(e.point)
+      if (parcel) {
+        const esc = (t) => String(t || "").replace(/[&<>]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[ch]))
+        popup
+          .setLngLat(e.lngLat)
+          .setHTML(
+            `<div style="margin: 0; padding: 0; max-width: 240px;"><h3 style="font-size: 1.05em; margin: 0; padding: 0; line-height: 1.15em; font-weight: bold;">${esc(parcel.o)}</h3>${esc(parcel.a) || "No site address"}<br>${formatNumber(parcel.ac, null, 2)} acres${parcel.lc ? " &middot; " + esc(parcel.lc.toLowerCase()) : ""}<br><span style="font-size: 0.85em; color: #595959">${areaLabel(parcel.bg)}</span></div>`
+          )
+          .addTo(map)
+        return
+      }
+
       if ($selectedData.m[id] && isNumeric($selectedData.m[id][$yearIdx])) {
         const cls = classLabel($selectedData.m[id][$yearIdx], $selectedConfig, $breaks)
         popup
@@ -296,6 +392,15 @@
   }
 
   function renderPolys() {
+    // Guilford: a parcel-overlay measure leaves block groups unshaded, so the
+    // parcel colors carry the map
+    const loaded = $dataConfig.find((el) => el.metric === $selectedData.metric)
+    if (loaded && loaded.overlay) {
+      map.setPaintProperty("neighborhoods", "fill-color", "rgba(120,120,120,0.10)")
+      map.setFilter("neighborhoods-3d", ["match", ["get", "id"], ["-1"], true, false])
+      return
+    }
+
     let stops = []
     let heights = []
 

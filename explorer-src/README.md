@@ -15,7 +15,8 @@ MIT license; see `LICENSE`. Stack: Svelte 4, Vite 4, MapLibre GL, ApexCharts, Ta
 ## Contents
 
 - 338 block groups (2020 Census), keyed on the 12-digit GEOID.
-- 87 measures in nine tabs: the GCNVI composite, its ten components, and 76 indicators.
+- 92 measures in ten tabs: the GCNVI composite, its ten components, five government-parcel measures, and 76 indicators.
+- A Government Parcels tab that draws 2,461 parcels owned by Guilford County, the City of Greensboro, and the City of High Point as three map layers.
 - 21 American Community Survey measures carry four periods (2016-2020 through 2019-2023).
 - Selection groups: pilot areas, 10 municipalities, 28 ZIP codes, vitality categories, 126 census tracts.
 - All Explorer features: tabbed measure menu, choropleth with legend, click and group selection,
@@ -29,6 +30,7 @@ MIT license; see `LICENSE`. Stack: Svelte 4, Vite 4, MapLibre GL, ApexCharts, Ta
 | Classification | A measure may set fixed class breaks (`breaks`) and class names (`class_labels`) in `data/data.json`. The composite uses the GCNVI cutpoints. Other measures keep the original ckmeans breaks. |
 | Color | A measure with `polarity` (+1 or -1) draws red to green, with green as the direction of greater vitality. Measures without a direction draw in a neutral ramp. Areas without data draw gray. |
 | Aggregation | ACS rates and voter turnout carry true numerators and denominators, so selections and the county are recomputed from counts. `weight: true` attaches block-group population (`data/weights.csv`) as the weight for other measures. Index scores use simple averages. Counts flagged `sum` are totaled. |
+| Parcel overlay | A measure with `overlay` (a list of owners) leaves block groups unshaded and draws parcel layers instead, with a switch for each layer in the legend. |
 | Search | Mecklenburg's API is replaced by local tract, block group, town, ZIP and pilot-area search, plus the U.S. Census Bureau geocoder for street addresses. |
 | Basemap | OpenFreeMap "positron" style (`.env`). The data layer still draws if the tile host cannot be reached. |
 | Contact | The mail form is replaced by links to the repository. |
@@ -40,12 +42,14 @@ MIT license; see `LICENSE`. Stack: Svelte 4, Vite 4, MapLibre GL, ApexCharts, Ta
 | --- | --- | --- |
 | `data/source/acs_2020_2023.csv` | ACS counts, rates and medians for four periods | `build/pull_acs.py`, from the Census Bureau's table-based summary files. No API key is needed. Every 2019-2023 value reproduces the GCNVI v10.6 flat file exactly. |
 | `data/source/place_zip_groups.json` | Block groups in each municipality and ZIP code | Census TIGERweb boundaries (incorporated places; 2020 ZIP Code Tabulation Areas). A block group joins a municipality when at least half of its area lies inside. Each block group joins the ZIP code that covers most of it. These groups are approximate. |
+| `public/data/parcels/government.geojson`, `data/source/government_parcels_by_bg.csv` | Government-owned parcels and their counts per block group | `build/pull_government_parcels.py`, from the Guilford County GIS parcel layer (current tax roll, retrieved December 21, 2026). The script documents the ownership rule. Requires `shapely`. |
 | `data/weights.csv` | Block-group population | From `../data/gcnvi_blockgroups.geojson`. |
 
 ## Rebuilding
 
 ```
 python build/pull_acs.py                      # only when adding ACS years or measures
+python build/pull_government_parcels.py --geojson ../data/gcnvi_blockgroups.geojson   # to refresh parcel ownership
 python build/make_guilford_data.py --flatfile GCNVI_v10_6_FlatFile.csv \
     --scored ../data/GCNVI_v1_Scored_Dataset.csv --geojson ../data/gcnvi_blockgroups.geojson
 npm install

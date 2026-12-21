@@ -154,3 +154,10 @@ export function legendNumber(n, config) {
   if (config && (config.format === "percent" || config.format === "plain")) return formatNumber(n, config.format)
   return formatNumber(n, "short")
 }
+
+// Guilford: the three government owners drawn on the Government Parcels tab
+export const parcelOwners = {
+  county: { prop: "c", color: "#0072B2", label: "Guilford County" },
+  greensboro: { prop: "g", color: "#E69F00", label: "City of Greensboro" },
+  highpoint: { prop: "h", color: "#882E72", label: "City of High Point" },
+}

@@ -1,6 +1,6 @@
 <script>
-  import { selectedConfig, selectedData, breaks, minBreak, yearIdx, colors, calcCounty, calcCountyRaw, calcSelected, calcSelectedRaw, selectedNeighborhoods, highlightNeighborhoods } from "../store/store"
-  import { formatNumber, isNumeric, legendNumber, areaLabel } from "./utils"
+  import { selectedConfig, selectedData, breaks, minBreak, yearIdx, colors, calcCounty, calcCountyRaw, calcSelected, calcSelectedRaw, selectedNeighborhoods, highlightNeighborhoods, parcelLayers } from "../store/store"
+  import { formatNumber, isNumeric, legendNumber, areaLabel, parcelOwners } from "./utils"
 
   // filter id's by break range for hover and select
   function getIds(rIdx) {
@@ -78,7 +78,21 @@
   </div>
   {/if}
 
-  {#if $breaks}
+  {#if $selectedConfig.overlay}
+  <!-- Guilford: owner key with a switch for each parcel layer -->
+  <div class="px-2 pb-2 pt-1 border-t-2 border-stone-200">
+    {#each Object.keys(parcelOwners) as key}
+    <label class="flex items-center gap-2 text-sm py-0.5 cursor-pointer">
+      <input type="checkbox" bind:checked={$parcelLayers[key]} aria-label="Show {parcelOwners[key].label} parcels" />
+      <span class="inline-block w-4 h-4" style="background: {parcelOwners[key].color}"></span>
+      {parcelOwners[key].label}
+    </label>
+    {/each}
+    <div class="text-stone-600 leading-tight pt-1" style="font-size: 10px;">
+      Dots mark parcels when zoomed out. Zoom in to see parcel shapes. Hover for the owner and acreage.
+    </div>
+  </div>
+  {:else if $breaks}
   <div>
     <svg width='100%' height='45px' role="img" aria-label="choropleth legend">
       <g class='bars'>

@@ -525,6 +525,35 @@ def main():
         write_meta(n, m["title"], m["subtitle"] + ".", m["why"], " ".join(x for x in about if x),
                    f"[{m['source'].split(',')[0].split(' (')[0]}]({m['url']})")
 
+    # government parcels: counts per block group, drawn with a parcel overlay (see pull_government_parcels.py)
+    gov_path = os.path.join(ROOT, "data", "source", "government_parcels_by_bg.csv")
+    if os.path.exists(gov_path):
+        gov = pd.read_csv(gov_path, dtype={"id": str}).set_index("id")
+        everyone = ["county", "greensboro", "highpoint"]
+        entries = [
+            ("any", "All Government Parcels", "Parcels owned by Guilford County, the City of Greensboro, or the City of High Point", everyone, "parcels"),
+            ("county", "Guilford County", "Parcels owned by Guilford County", ["county"], "parcels"),
+            ("greensboro", "City of Greensboro", "Parcels owned by the City of Greensboro", ["greensboro"], "parcels"),
+            ("highpoint", "City of High Point", "Parcels owned by the City of High Point", ["highpoint"], "parcels"),
+            ("acres", "Government-Owned Acres", "Acres in parcels owned by the three governments", everyone, "acres"),
+        ]
+        about = ("Source: Guilford County GIS, parcel layer of the current tax roll (retrieved December 21, 2026). "
+                 "Ownership follows the owner name on the tax record, including the spellings found there. A parcel "
+                 "held jointly by two of the governments is counted for each and once in the combined total. "
+                 "Separate public bodies are not included: the Board of Education, housing authorities, redevelopment "
+                 "commissions, ABC boards, and community colleges. Parcels are assigned to the block group that "
+                 "contains them. Values for selections and for the county are totals. Rights-of-way and other land "
+                 "without a parcel record are not shown. Confirm ownership with the Register of Deeds before any transaction.")
+        for i, (col, title, subtitle, owners, label) in enumerate(entries):
+            n += 1
+            write_metric(n, gov[col], 2026)
+            config.insert(11 + i, dict(metric=f"m{n}", category="Government Parcels", title=title, subtitle=subtitle,
+                                       label=label, sum=True, overlay=owners))
+            write_meta(n, title, subtitle + ".",
+                       "Publicly owned land is a direct lever for community development. Governments can use it for parks, "
+                       "facilities, affordable housing, and infill without first acquiring a site.",
+                       about, "[Guilford County GIS](https://www.guilfordcountync.gov/)")
+
     with open(os.path.join(ROOT, "data", "data.json"), "w") as fh:
         json.dump(config, fh, indent=2)
 
