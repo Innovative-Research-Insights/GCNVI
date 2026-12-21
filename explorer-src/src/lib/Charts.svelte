@@ -6,8 +6,10 @@
     calcSelected,
     selectedNeighborhoods,
     yearIdx,
+    breaks,
+    colors,
   } from "../store/store"
-  import { formatNumber, isNumeric } from "./utils"
+  import { formatNumber, isNumeric, legendNumber } from "./utils"
   import { equalIntervalBreaks } from 'simple-statistics'
   import { onMount } from "svelte"
 
@@ -38,7 +40,7 @@
   }
 
   // histogram
-  $: if (mounted && $selectedNeighborhoods && $selectedData && $yearIdx >= 0) {
+  $: if (mounted && $selectedNeighborhoods && $selectedData && $breaks && $colors && $yearIdx >= 0) {
     distributionChart()
   }
 
@@ -142,6 +144,8 @@
     })
 
     const equalBreaks = equalIntervalBreaks(histDataArray, binCount)
+    // Guilford: keep the lower edge of the first bin, to label and color each bar
+    const binStart = equalBreaks[0]
     equalBreaks.shift()
     const equalBins= Array(binCount).fill(0)
     const equalSelectBins = Array(binCount).fill(0)
@@ -171,9 +175,18 @@
     })
 
     equalBins.forEach((el, idx) => {
+      // Guilford: each bar takes the map color of the class that holds its midpoint,
+      // so the chart reads with the same legend as the map
+      const lo = idx === 0 ? binStart : equalBreaks[idx - 1]
+      const hi = equalBreaks[idx]
+      const mid = (lo + hi) / 2
+      let cls = $breaks.findIndex((b) => mid <= b)
+      if (cls === -1) cls = $breaks.length - 1
       const datum = {
-        x: idx + 1,
+        x: `${legendNumber(lo, $selectedConfig)} to ${legendNumber(hi, $selectedConfig)}`,
         y: el,
+        fillColor: $colors[Math.min(cls, $colors.length - 1)],
+        strokeColor: "#8c8c8c",
       }
 
       if (equalSelectBins[idx] > 0) {
@@ -182,7 +195,7 @@
             name: "Selected",
             value: equalSelectBins[idx],
             strokeHeight: 3,
-            strokeColor: "#8A6E2F",
+            strokeColor: "#0A0A0A",
           },
         ]
       }
@@ -203,7 +216,7 @@
         }
       ],
       chart: {
-        height: 130,
+        height: 180,
         type: "bar",
         stacked: false,
         sparkline: {
@@ -236,17 +249,34 @@
       },
       plotOptions: {
         bar: {
-          columnWidth: "95%",
+          columnWidth: "92%",
+          dataLabels: {
+            position: "top",
+          },
         },
       },
+      // Guilford: the number of block groups sits above each bar
       dataLabels: {
-        enabled: false,
+        enabled: true,
+        formatter: (val) => (val > 0 ? val : ""),
+        offsetY: -16,
+        style: {
+          fontSize: "10px",
+          fontWeight: 600,
+          colors: ["#2B2B2B"],
+        },
+      },
+      stroke: {
+        show: true,
+        width: 1,
+        colors: ["#8c8c8c"],
       },
       legend: {
         show: false
       },
       yaxis: {
         show: false,
+        max: Math.max(...equalBins) * 1.22,
       },
       colors: ["#595959", "#8A6E2F"],
       xaxis: {
@@ -256,9 +286,21 @@
         axisTicks: {
           show: false,
         },
+        // Guilford: each bar is labeled with the lower edge of its range
         labels: {
-          show: false
-        }
+          show: true,
+          rotate: 0,
+          hideOverlappingLabels: true,
+          trim: false,
+          formatter: (val) => String(val).split(" to ")[0],
+          style: {
+            fontSize: "9px",
+            colors: "#595959",
+          },
+        },
+        tooltip: {
+          enabled: false,
+        },
       },
       grid: {
         show: false,
@@ -270,7 +312,13 @@
           show: false,
         },
         x: {
-          show: false
+          show: true,
+          formatter: (val, opts) => (opts && opts.w ? opts.w.config.series[0].data[opts.dataPointIndex].x : val),
+        },
+        y: {
+          title: {
+            formatter: () => "Block groups:",
+          },
         },
 
       },
